@@ -23,34 +23,74 @@
 # CHA ●○○○○○○○○○
 # NOTE: while str and int are common abbreviations for the stats, remember that those are reserved keywords in Python and should not be used as variable names.
 
-import string
+# 
+full_dot = '●'
+empty_dot = '○'
 
-def create_character(name, strenght, intelligence, charisma):
-	letters_count = len(name)
-	stats = [strenght, intelligence, charisma]
+def create_character(name, strength, intelligence, charisma):
+    if not isinstance(name, str):
+        return "The character name should be a string"
+    if not name:
+        return "The character should have a name"
+    if len(name) > 10:
+        return "The character name is too long"
+    if " " in name:
+        return "The character name should not contain spaces"
+    stats = [strength, intelligence, charisma]
+    if not all(isinstance(s, int) for s in stats):
+        return "All stats should be integers"
+    if any(s < 1 for s in stats):
+        return "All stats should be no less than 1"
+    if any(s > 4 for s in stats):
+        return "All stats should be no more than 4"
+    if sum(stats) != 7:
+        # return "The character should start with 7 points" 
+        print("The character should start with 7 points" )
+    def calculate(x,y):
+        final = y - x
+        return final
+    sila = calculate(strength,10)
+    intel = calculate(intelligence,10)
+    char = calculate(charisma, 10)
 
-	if name.isdigit():
-		print("The character name should be a string.")
-	elif name == "":
-		print("The character should have a name.")
-	elif letters_count > 10:
-		print("The character name is too long.")
-	elif " " in name:
-		print("The character name should not contain spaces.")
-	else:
-		print(name)
+    vysledok1 = calculate(sila,10)
+    vysledok2 = calculate(intel,10)
+    vysledok3 = calculate(char,10)
+    
+    return f"{name}\nSTR {full_dot * vysledok1}{empty_dot * sila}\nINT {full_dot * vysledok2}{empty_dot * intel}\nCHA {full_dot * vysledok3}{empty_dot * char}"
+    # print(f"intelligence {full_dot * vysledok2}{empty_dot * intel}")     
+    # print(f"charisma {full_dot * vysledok3}{empty_dot * char}")          
 
-	if not all(s.isdigit() for s in stats):
-		print("All stats should be integers.")
-	else:
-		print(strenght, intelligence, charisma)
+create_character("Michal", 3, 3, 2)
 
 
-meno = input("Zadaj meno: ")
-sila = input("Zadaj silu: ")
-intel = input("Zadaj iteligenciu: ")
-chari = input("Zadaj charismu: ")
 
-print(type(sila))
-create_character(meno, sila, intel, chari)
+
+# full_dot = '●'
+# def calculate(x,y):
+#     final = y - x
+#     return final
+
+# vysledok = calculate(3,10)
+# sila = 3
+
+# print(f"strength {full_dot * sila}{empty_dot * vysledok}")     
+    
+
+
+    
+    
+    
+
+    # if not all(s.isdigit() for s in stats):
+    #   return "All stats should be integers."
+    # else:
+    #   print(strenght, intelligence, charisma)
+
+
+
+
+
+
+
 
